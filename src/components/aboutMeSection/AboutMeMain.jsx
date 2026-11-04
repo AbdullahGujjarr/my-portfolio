@@ -1,33 +1,47 @@
-import AboutMeImage from "./AboutMeImage";
-import AboutMeText from "./AboutMeText";
-import { motion } from "framer-motion";
-import { fadeIn } from "../../framerMotion/variants";
+import { FiBookOpen, FiGlobe, FiHeart, FiMapPin } from "react-icons/fi";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
+
+const facts = [
+  { icon: FiBookOpen, label: "Education", value: "BSc Computer Science, University of Narowal" },
+  { icon: FiMapPin, label: "Based in", value: "Shakargarh, Pakistan" },
+  { icon: FiGlobe, label: "Languages", value: "Urdu (native), English (advanced)" },
+  { icon: FiHeart, label: "Outside code", value: "Cricket, video games and reading" },
+];
 
 const AboutMeMain = () => {
   return (
-    <div
-      id="about"
-      className="flex flex-col md:flex-row gap-12 md:gap-8 px-4 max-w-[1200px] mx-auto mt-16 md:mt-[100px] justify-between items-center"
-    >
-      <motion.div
-        variants={fadeIn("right", 0)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.3 }}
-        className="w-full md:w-auto order-2 md:order-1"
-      >
-        <AboutMeText />
-      </motion.div>
-      <motion.div
-        variants={fadeIn("left", 0)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.3 }}
-        className="w-full md:w-auto flex justify-center order-1 md:order-2"
-      >
-        <AboutMeImage />
-      </motion.div>
-    </div>
+    <section id="about" className="max-w-[1200px] mx-auto px-4 py-16 md:py-24">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div>
+          <SectionHeading eyebrow="About" title="Clean code, real products">
+            I&apos;m a full stack web developer who builds projects with the MERN stack
+            and Tailwind CSS, from the interface through to API design, databases and
+            scalable server-side code.
+          </SectionHeading>
+
+          <Reveal delay={0.1}>
+            <p className="mt-4 text-base md:text-lg text-muted leading-relaxed">
+              I care about clean, efficient code and reliable software that gives people
+              real value. I finished my Computer Science degree in 2025, and I keep
+              learning by shipping real projects.
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.15}>
+          <dl className="grid sm:grid-cols-2 gap-3">
+            {facts.map((fact) => (
+              <div key={fact.label} className="card p-5">
+                <fact.icon className="text-xl text-accent" />
+                <dt className="mt-3 text-sm text-muted">{fact.label}</dt>
+                <dd className="mt-0.5 font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </section>
   );
 };
 

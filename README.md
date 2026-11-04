@@ -1,8 +1,18 @@
-# React + Vite
+# Abdullah | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Abdullah, a full stack developer. Live at https://my-portfolio-ecru-one-56.vercel.app
 
-Currently, two official plugins are available:
+Built with React, Vite, Tailwind CSS, Framer Motion and Lenis.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server runs on port 5000. Use `npm run build` for a production build.
+
+## Add a project
+
+Edit `src/data/projects.js` and put the screenshot in `public/images/projects/`.

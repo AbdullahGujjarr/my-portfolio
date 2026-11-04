@@ -1,46 +1,94 @@
-import ContactMeLeft from "./ContactMeLeft";
-import ContactMeRight from "./ContactMeRight";
-import { motion } from "framer-motion";
-import { fadeIn } from "../../framerMotion/variants";
+import { useState } from "react";
+import { FaLinkedinIn } from "react-icons/fa";
+import { FiCheck, FiCopy, FiGithub, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import ContactForm from "./ContactForm";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
+
+const EMAIL = "abdullahpkpk91@gmail.com";
+
+const rowClass = "flex items-center gap-3 text-sm";
+const iconClass =
+  "h-10 w-10 flex-shrink-0 flex items-center justify-center rounded-xl bg-raised border border-line/10 text-accent";
 
 const ContactMeMain = () => {
-  return (
-    <div
-      id="contact"
-      className="max-w-[1200px] mx-auto mt-16 md:mt-[120px] px-4"
-    >
-      <motion.div
-        variants={fadeIn("down", 0.1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.2 }}
-        className="text-center mb-8 md:mb-12"
-      >
-        <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-orange mb-3">
-          Get In Touch
-        </p>
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-cyan text-glow-cyan mb-4">
-          Contact Me
-        </h2>
-        <div className="divider-gradient w-32 md:w-40 mx-auto" />
-      </motion.div>
+  const [copied, setCopied] = useState(false);
 
-      <motion.div
-        variants={fadeIn("up", 0.2)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.1 }}
-        className="flex flex-col lg:flex-row justify-between gap-8 md:gap-12 lg:gap-16 p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl glass"
-        style={{
-          border: "1px solid rgba(21,209,233,0.15)",
-          boxShadow: "0 8px 40px rgba(0,0,0,0.4), 0 0 40px rgba(21,209,233,0.05)",
-        }}
-      >
-        <ContactMeLeft />
-        <div className="w-full lg:w-px h-px lg:h-auto bg-white/5" />
-        <ContactMeRight />
-      </motion.div>
-    </div>
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(EMAIL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <section id="contact" className="max-w-[1200px] mx-auto px-4 py-16 md:py-24">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+        <div>
+          <SectionHeading eyebrow="Contact" title="Let's work together">
+            Have a project in mind or want to hire me? Send a message and I&apos;ll get back
+            to you as soon as I can.
+          </SectionHeading>
+
+          <Reveal delay={0.1} className="mt-8 space-y-4">
+            <div className={rowClass}>
+              <span className={iconClass}>
+                <FiMail />
+              </span>
+              <a href={`mailto:${EMAIL}`} className="min-w-0 break-all hover:text-accent transition-colors duration-200">
+                {EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label={copied ? "Email copied" : "Copy email address"}
+                className="flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-full text-muted hover:text-ink hover:bg-line/10 transition-colors duration-200"
+              >
+                {copied ? <FiCheck className="text-cyan" /> : <FiCopy />}
+              </button>
+            </div>
+            <div className={rowClass}>
+              <span className={iconClass}>
+                <FiPhone />
+              </span>
+              <a href="tel:+923117735098" className="hover:text-accent transition-colors duration-200">
+                +92 311 7735098
+              </a>
+            </div>
+            <div className={rowClass}>
+              <span className={iconClass}>
+                <FiMapPin />
+              </span>
+              Shakargarh, Pakistan
+            </div>
+
+            <div className="flex gap-2 pt-2">
+              <a
+                href="https://www.linkedin.com/in/abd-ullah-pk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                <FaLinkedinIn /> LinkedIn
+              </a>
+              <a
+                href="https://github.com/AbdullahGujjarr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                <FiGithub /> GitHub
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1}>
+          <div className="card p-5 md:p-8">
+            <ContactForm />
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 };
 

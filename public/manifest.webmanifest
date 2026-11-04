@@ -1,0 +1,9 @@
+{
+  "name": "Abdullah | Full Stack Developer",
+  "short_name": "Abdullah",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121010",
+  "theme_color": "#121010",
+  "icons": [{ "src": "/a-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

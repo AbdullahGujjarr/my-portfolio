@@ -1,144 +1,123 @@
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-darkBrown;
-  overflow-x: hidden;
+:root,
+:root[data-theme="dark"] {
+  --bg: 18 16 15;
+  --surface: 27 24 22;
+  --raised: 37 33 30;
+  --line: 255 240 230;
+  --ink: 245 238 232;
+  --muted: 170 158 150;
+  --accent: 251 151 24;
+  --on-accent: 30 25 23;
+  --cyan: 21 209 233;
+  color-scheme: dark;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: #2c2523;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #fb9718, #15d1e9);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #15d1e9;
+:root[data-theme="light"] {
+  --bg: 251 248 244;
+  --surface: 255 255 255;
+  --raised: 244 238 231;
+  --line: 44 37 35;
+  --ink: 30 25 23;
+  --muted: 100 88 81;
+  --accent: 178 90 0;
+  --on-accent: 255 255 255;
+  --cyan: 0 118 134;
+  color-scheme: light;
 }
 
-/* Neon glow text utilities */
-.text-glow-cyan {
-  text-shadow: 0 0 8px rgba(21, 209, 233, 0.8), 0 0 20px rgba(21, 209, 233, 0.4), 0 0 40px rgba(21, 209, 233, 0.2);
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(var(--muted) / 0.4) transparent;
+  }
+
+  body {
+    @apply bg-bg font-body text-ink antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-.text-glow-orange {
-  text-shadow: 0 0 8px rgba(251, 151, 24, 0.8), 0 0 20px rgba(251, 151, 24, 0.4), 0 0 40px rgba(251, 151, 24, 0.2);
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line/10 bg-surface shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-onAccent hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line/15 text-ink hover:-translate-y-0.5 hover:border-line/30 hover:bg-line/5;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line/10 bg-raised/60 px-3 py-1 text-xs font-medium text-ink/80;
+  }
 }
 
-/* Glassmorphism */
-.glass {
-  background: rgba(44, 37, 35, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-.glass-bright {
-  background: rgba(83, 66, 62, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(21, 209, 233, 0.18);
+/* Fades the marquee into the page at both edges */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #15d1e9, #fb9718, #15d1e9);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientShift 4s ease infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% center; }
-  50% { background-position: 100% center; }
-}
-
-/* Neon border */
-.neon-border-cyan {
-  box-shadow: 0 0 5px rgba(21, 209, 233, 0.5), inset 0 0 5px rgba(21, 209, 233, 0.1);
-  border-color: rgba(21, 209, 233, 0.6) !important;
-}
-
-.neon-border-orange {
-  box-shadow: 0 0 5px rgba(251, 151, 24, 0.5), inset 0 0 5px rgba(251, 151, 24, 0.1);
-  border-color: rgba(251, 151, 24, 0.6) !important;
-}
-
-/* Section glow blobs */
-.glow-blob-cyan {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(21, 209, 233, 0.18) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(40px);
-}
-
-.glow-blob-orange {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(251, 151, 24, 0.18) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(40px);
-}
-
-/* Hover card glow */
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.card-hover:hover {
-  box-shadow: 0 0 20px rgba(21, 209, 233, 0.3), 0 0 40px rgba(21, 209, 233, 0.1);
-  transform: translateY(-4px);
-  border-color: rgba(21, 209, 233, 0.4) !important;
-}
-
-/* Skill card hover */
-.skill-card-hover:hover .skill-icon {
-  filter: drop-shadow(0 0 8px #15d1e9);
-}
-
-/* Animated underline */
-.animated-underline {
-  position: relative;
-}
-.animated-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: linear-gradient(to right, #15d1e9, #fb9718);
-  transition: width 0.4s ease;
-}
-.animated-underline:hover::after {
-  width: 100%;
-}
-
-/* Floating animation for decorative elements */
-.float-animation {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-16px); }
-}
-
-/* Section divider gradient line */
-.divider-gradient {
-  height: 1px;
-  background: linear-gradient(to right, transparent, #15d1e9, #fb9718, transparent);
-  opacity: 0.5;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

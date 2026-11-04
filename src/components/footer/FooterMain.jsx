@@ -1,45 +1,32 @@
-import { Link } from "react-scroll";
-import { motion } from "framer-motion";
+import { FiArrowUp } from "react-icons/fi";
+import SmoothLink from "../ui/SmoothLink";
 
 const footerLinks = [
-  { name: "About Me", section: "about" },
+  { name: "About", section: "about" },
   { name: "Skills", section: "skills" },
   { name: "Projects", section: "projects" },
+  { name: "Contact", section: "contact" },
 ];
 
 const FooterMain = () => {
   return (
-    <footer className="px-4 mt-24">
-      <div className="divider-gradient w-full max-w-[1200px] mx-auto" />
-      <div className="max-w-[1200px] mx-auto pt-8 pb-4">
-        <div className="md:flex justify-between items-center sm:hidden mb-6">
-          <motion.p
-            whileHover={{ color: "#15d1e9" }}
-            className="text-3xl text-lightGrey font-bold transition-colors duration-300 cursor-default"
-          >
-            Abdullah
-          </motion.p>
-          <ul className="flex gap-6 text-lightGrey text-base">
-            {footerLinks.map((item) => (
-              <li key={item.section}>
-                <Link
-                  spy={true}
-                  smooth={true}
-                  duration={500}
-                  offset={-120}
-                  to={item.section}
-                  className="hover:text-cyan transition-all duration-300 cursor-pointer animated-underline"
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="divider-gradient w-full mb-4" />
-        <p className="text-right text-sm text-lightGrey/50">
-          © {new Date().getFullYear()} Abdullah | All Rights Reserved.
+    <footer className="border-t border-line/10">
+      <div className="max-w-[1200px] mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="text-sm text-muted">
+          © {new Date().getFullYear()} Abdullah. All rights reserved.
         </p>
+        <ul className="flex flex-wrap justify-center gap-5 text-sm text-muted">
+          {footerLinks.map((item) => (
+            <li key={item.section}>
+              <SmoothLink to={item.section} className="hover:text-ink transition-colors duration-200">
+                {item.name}
+              </SmoothLink>
+            </li>
+          ))}
+        </ul>
+        <SmoothLink to="main" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors duration-200">
+          Back to top <FiArrowUp />
+        </SmoothLink>
       </div>
     </footer>
   );

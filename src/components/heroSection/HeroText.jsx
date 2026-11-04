@@ -1,108 +1,88 @@
 import { motion } from "framer-motion";
-import { fadeIn } from "../../framerMotion/variants";
-import { Typewriter } from "react-simple-typewriter";
-import { Link } from "react-scroll";
+import { FiArrowRight, FiDownload, FiGithub } from "react-icons/fi";
+import { FaLinkedinIn } from "react-icons/fa";
+import { fadeUp } from "../../framerMotion/variants";
+import SmoothLink from "../ui/SmoothLink";
+
+const highlights = [
+  { value: "5", label: "Projects built" },
+  { value: "MERN", label: "Core stack" },
+  { value: "BSc", label: "Computer Science" },
+];
+
+const socialClass =
+  "h-10 w-10 flex items-center justify-center rounded-full border border-line/15 text-ink/80 hover:text-ink hover:border-line/30 transition-colors duration-200";
+
+const Item = ({ delay, children, className }) => (
+  <motion.div variants={fadeUp(delay)} initial="hidden" animate="show" className={className}>
+    {children}
+  </motion.div>
+);
 
 const HeroText = () => {
   return (
-    <div className="flex flex-col gap-4 h-full justify-center text-center md:text-left w-full max-w-[500px]">
-      <motion.div
-        variants={fadeIn("down", 0.1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="flex items-center gap-3 justify-center md:justify-start"
-      >
-        <span className="h-[1px] w-8 bg-cyan shadow-[0_0_8px_#15d1e9]" />
-        <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan text-glow-cyan">
-          Portfolio 2025
-        </span>
-        <span className="h-[1px] w-8 bg-cyan shadow-[0_0_8px_#15d1e9]" />
-      </motion.div>
-
-      <motion.h2
-        variants={fadeIn("down", 0.2)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="text-sm sm:text-base lg:text-xl uppercase text-lightGrey tracking-widest"
-      >
-        Full Stack Developer
-      </motion.h2>
+    <div>
+      <Item delay={0}>
+        <p className="eyebrow">Full Stack Developer, Pakistan</p>
+      </Item>
 
       <motion.h1
-        variants={fadeIn("right", 0.4)}
+        variants={fadeUp(0.08)}
         initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="text-4xl sm:text-5xl md:text-[3.2rem] lg:text-7xl font-bold uppercase leading-none"
+        animate="show"
+        className="mt-4 text-[2.75rem] sm:text-6xl lg:text-7xl font-bold leading-[1.02]"
       >
-        <span className="text-orange text-glow-orange">Abdullah</span>
+        Hi, I&apos;m Abdullah. I build web apps that{" "}
+        <span className="text-accent">run in production.</span>
       </motion.h1>
 
-      <motion.div
-        variants={fadeIn("up", 0.6)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="text-base sm:text-lg md:text-xl text-cyan min-h-[1.8rem]"
-      >
-        <Typewriter
-          words={[
-            "A Software Web Developer",
-            "A Full Stack Developer",
-            "A Passionate Web Developer",
-            "A MERN Stack Engineer",
-          ]}
-          loop={true}
-          cursor
-          cursorStyle="_"
-          typeSpeed={70}
-          deleteSpeed={50}
-          delaySpeed={1200}
-        />
-      </motion.div>
+      <Item delay={0.16}>
+        <p className="mt-6 max-w-[520px] text-base md:text-lg text-muted leading-relaxed">
+          I work across the MERN stack, from interfaces to APIs and databases. My latest
+          project, Pulse, brings blogs, news, social posts and live multiplayer games
+          together on one platform.
+        </p>
+      </Item>
 
-      <motion.p
-        variants={fadeIn("up", 0.8)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="text-lightGrey text-sm sm:text-base leading-relaxed mx-auto md:mx-0 max-w-[340px] md:max-w-none"
-      >
-        Building modern, performant web experiences with clean code and a passion for great UX.
-      </motion.p>
+      <Item delay={0.24} className="mt-8 flex flex-wrap items-center gap-3">
+        <SmoothLink to="projects" className="btn-primary">
+          See my work <FiArrowRight />
+        </SmoothLink>
+        <a href="/cv.pdf" download className="btn-ghost">
+          Download CV <FiDownload />
+        </a>
+        <div className="flex gap-2">
+          <a
+            href="https://github.com/AbdullahGujjarr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={socialClass}
+          >
+            <FiGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/abd-ullah-pk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className={socialClass}
+          >
+            <FaLinkedinIn />
+          </a>
+        </div>
+      </Item>
 
-      <motion.div
-        variants={fadeIn("up", 1.0)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0 }}
-        className="flex gap-3 mt-1 justify-center md:justify-start flex-wrap"
-      >
-        <Link
-          spy={true}
-          smooth={true}
-          duration={600}
-          offset={-120}
-          to="projects"
-          className="cursor-pointer px-5 py-2.5 rounded-full bg-orange text-darkBrown font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-lightOrange transition-all duration-300"
-          style={{ boxShadow: "0 0 16px rgba(251,151,24,0.4)" }}
-        >
-          View Work
-        </Link>
-        <Link
-          spy={true}
-          smooth={true}
-          duration={600}
-          offset={-120}
-          to="contact"
-          className="cursor-pointer px-5 py-2.5 rounded-full border border-cyan text-cyan font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-cyan hover:text-darkBrown transition-all duration-300"
-          style={{ boxShadow: "0 0 10px rgba(21,209,233,0.2)" }}
-        >
-          Hire Me
-        </Link>
-      </motion.div>
+      <Item delay={0.32}>
+        <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line/10 pt-6 max-w-[520px]">
+          {highlights.map((item) => (
+            <div key={item.label}>
+              <dd className="font-display text-2xl font-bold">{item.value}</dd>
+              <dt className="text-sm text-muted">{item.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </Item>
     </div>
   );
 };

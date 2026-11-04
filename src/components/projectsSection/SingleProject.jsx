@@ -1,49 +1,50 @@
-import { BsFillArrowUpRightCircleFill } from "react-icons/bs";
-import { motion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 
-const SingleProject = ({ name, year, align, image, link }) => {
+const SingleProject = ({ project }) => {
+  const { name, year, image, description, tags, link } = project;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1 }}
-      transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`flex w-full flex-col items-center gap-6 ${
-        align === "left" ? "md:flex-row" : "md:flex-row-reverse"
-      }`}
-    >
-      <div className={`flex flex-col gap-2 items-center ${align === "left" ? "md:items-end" : "md:items-start"} w-full md:w-auto`}>
-        <span className="text-xs uppercase tracking-[0.2em] text-orange">{year}</span>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white text-center md:text-left hover:text-orange transition-colors duration-300">
-          {name}
-        </h2>
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cyan/40 text-cyan text-sm font-semibold hover:bg-cyan hover:text-darkBrown transition-all duration-300 group mt-1"
-          style={{ boxShadow: "0 0 8px rgba(21,209,233,0.1)" }}
-        >
-          Live Preview
-          <BsFillArrowUpRightCircleFill className="group-hover:rotate-45 transition-transform duration-300" />
-        </a>
+    <article className="group card relative h-full overflow-hidden transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-line/20">
+      <div className="aspect-[16/10] overflow-hidden bg-raised border-b border-line/10">
+        <img
+          src={image}
+          alt={`${name} screenshot`}
+          width={1000}
+          height={625}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
       </div>
 
-      <motion.div
-        whileHover={{ scale: 1.03 }}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="relative w-full max-w-[420px] rounded-2xl overflow-hidden"
-        style={{
-          border: "1px solid rgba(21,209,233,0.2)",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
-          aspectRatio: "16/9",
-        }}
-      >
-        <img src={image} alt={name} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-darkBrown/70 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan/5 to-orange/5 hover:from-cyan/15 hover:to-orange/10 transition-all duration-400" />
-      </motion.div>
-    </motion.div>
+      <div className="p-5 md:p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h4 className="font-display text-xl font-semibold">
+            {link ? (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 after:absolute after:inset-0"
+              >
+                {name}
+                <FiArrowUpRight className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            ) : (
+              name
+            )}
+          </h4>
+          <span className="flex-shrink-0 font-mono text-xs text-muted">{year}</span>
+        </div>
+        <p className="mt-2 text-sm text-muted leading-relaxed">{description}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <li key={tag} className="chip">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 };
 

@@ -1,113 +1,108 @@
 import { useEffect, useRef } from "react";
 
-const CYAN = "#15d1e9";
-const ORANGE = "#fb9718";
-const PARTICLE_COUNT = 120;
-const MAX_DIST = 140;
+const PARTICLE_COUNT = 42;
+const MAX_DIST = 150;
+
+const readColor = (name) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim().replaceAll(" ", ",");
 
 export default function ParticleField() {
   const canvasRef = useRef(null);
-  const animRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const isCalm =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(max-width: 767px)").matches;
+    if (!canvas || isCalm) return;
+
     const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let frame = null;
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize);
 
-    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
-      r: Math.random() * 2 + 1,
-      color: Math.random() > 0.5 ? CYAN : ORANGE,
+    let colors = [readColor("--accent"), readColor("--cyan")];
+    const themeObserver = new MutationObserver(() => {
+      colors = [readColor("--accent"), readColor("--cyan")];
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      r: Math.random() * 1.2 + 0.6,
+      tone: i % 2,
     }));
 
-    const mouse = { x: -9999, y: -9999 };
-    const onMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    window.addEventListener("mousemove", onMouseMove);
-
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          p.vx += dx * 0.0002;
-          p.vy += dy * 0.0002;
-        }
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
+        p.x = (p.x + p.vx + width) % width;
+        p.y = (p.y + p.vy + height) % height;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.7;
+        ctx.fillStyle = `rgba(${colors[p.tone]},0.35)`;
         ctx.fill();
       }
 
+      ctx.lineWidth = 0.6;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i];
           const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < MAX_DIST) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = CYAN;
-            ctx.globalAlpha = (1 - dist / MAX_DIST) * 0.18;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(${colors[1]},${(1 - dist / MAX_DIST) * 0.1})`;
             ctx.stroke();
           }
         }
       }
 
-      ctx.globalAlpha = 1;
-      animRef.current = requestAnimationFrame(draw);
+      frame = requestAnimationFrame(draw);
     };
 
-    draw();
+    const onVisibility = () => {
+      cancelAnimationFrame(frame);
+      if (!document.hidden) frame = requestAnimationFrame(draw);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    frame = requestAnimationFrame(draw);
 
     return () => {
-      cancelAnimationFrame(animRef.current);
+      cancelAnimationFrame(frame);
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        zIndex: 0,
-        pointerEvents: "none",
-      }}
+      aria-hidden="true"
+      className="fixed inset-0 w-full h-full z-0 pointer-events-none"
     />
   );
 }

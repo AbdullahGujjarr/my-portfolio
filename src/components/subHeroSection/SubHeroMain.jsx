@@ -1,33 +1,23 @@
-import { motion } from "framer-motion";
-
 const items = [
-  "Fast Learner",
-  "Team Work",
-  "Logical Thinking",
-  "Problem Solver",
-  "Clean Code",
-  "Full Stack",
-  "Fast Learner",
-  "Team Work",
-  "Logical Thinking",
-  "Problem Solver",
-  "Clean Code",
-  "Full Stack",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "TypeScript",
+  "Tailwind CSS",
+  "Socket.IO",
+  "REST APIs",
 ];
 
 const SubHeroMain = () => {
   return (
-    <div className="w-full border-y border-lightGrey/20 bg-brown/30 backdrop-blur-sm py-4 overflow-hidden relative">
-      <div className="animate-marquee flex whitespace-nowrap gap-0">
-        {items.map((item, i) => (
-          <span key={i} className="flex items-center gap-4 px-4">
-            <motion.span
-              className="uppercase text-lightGrey text-sm sm:text-base md:text-xl font-bold tracking-wider"
-              whileHover={{ color: "#15d1e9" }}
-            >
-              {item}
-            </motion.span>
-            <span className="text-orange text-lg sm:text-xl">✦</span>
+    <div aria-hidden="true" className="edge-fade border-y border-line/10 py-4 overflow-hidden">
+      <div className="animate-marquee flex w-max">
+        {[...items, ...items].map((item, i) => (
+          <span key={i} className="flex items-center gap-8 pr-8 font-mono text-sm text-muted">
+            {item}
+            <span className="h-1 w-1 rounded-full bg-accent" />
           </span>
         ))}
       </div>

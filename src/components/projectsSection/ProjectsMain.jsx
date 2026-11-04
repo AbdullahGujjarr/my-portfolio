@@ -1,63 +1,29 @@
-import ProjectsText from "./ProjectsText";
+import FeaturedProject from "./FeaturedProject";
 import SingleProject from "./SingleProject";
-import { motion } from "framer-motion";
-import { fadeIn } from "../../framerMotion/variants";
-
-const projects = [
-  {
-    name: "MERN - E-state Application",
-    year: "Mar 2024",
-    align: "right",
-    image: "/images/mern-state-pic.png",
-    link: "https://pro-estate.onrender.com/",
-  },
-  {
-    name: "Finance Tracking Web App",
-    year: "April 2025",
-    align: "left",
-    image: "/images/finance-tracker-pic.png",
-    link: "https://staging-finance-tracker-app-kih2.frontend.encr.app/",
-  },
-  {
-    name: "Social Media App",
-    year: "Jan 2025",
-    align: "right",
-    image: "/images/social-app-pic.png",
-    link: "https://x-next-three.vercel.app/",
-  },
-  {
-    name: "Sleep Tracker",
-    year: "May 2024",
-    align: "left",
-    image: "/images/sleep-tracker.png",
-    link: "https://sleep-tracker-opal.vercel.app/",
-  },
-];
+import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
+import { projects } from "../../data/projects";
 
 const ProjectsMain = () => {
   return (
-    <div id="projects" className="max-w-[1200px] mx-auto px-4">
-      <motion.div
-        variants={fadeIn("top", 0)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.2 }}
-      >
-        <ProjectsText />
-      </motion.div>
-      <div className="flex flex-col gap-12 md:gap-20 max-w-[900px] mx-auto mt-10 md:mt-12">
+    <section id="projects" className="max-w-[1200px] mx-auto px-4 py-16 md:py-24">
+      <SectionHeading eyebrow="Projects" title="Things I've built">
+        From a real-time community platform to finance, health and real estate apps.
+      </SectionHeading>
+
+      <FeaturedProject />
+
+      <Reveal className="mt-16 md:mt-20">
+        <h3 className="text-2xl font-semibold">More projects</h3>
+      </Reveal>
+      <div className="mt-6 grid md:grid-cols-2 gap-5">
         {projects.map((project, index) => (
-          <SingleProject
-            key={index}
-            name={project.name}
-            year={project.year}
-            align={project.align}
-            image={project.image}
-            link={project.link}
-          />
+          <Reveal key={project.name} delay={(index % 2) * 0.08}>
+            <SingleProject project={project} />
+          </Reveal>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
