@@ -5,7 +5,7 @@ import { fadeUp } from "../../framerMotion/variants";
 import SmoothLink from "../ui/SmoothLink";
 
 const highlights = [
-  { value: "5", label: "Projects built" },
+  { value: "4", label: "Live projects" },
   { value: "MERN", label: "Core stack" },
   { value: "BSc", label: "Computer Science" },
 ];
@@ -38,9 +38,9 @@ const HeroText = () => {
 
       <Item delay={0.16}>
         <p className="mt-6 max-w-[520px] text-base md:text-lg text-muted leading-relaxed">
-          I work across the MERN stack, from interfaces to APIs and databases. My latest
-          project, Pulse, brings blogs, news, social posts and live multiplayer games
-          together on one platform.
+          I work across the MERN stack, from interfaces to APIs and databases. Recent
+          projects include a shared finance app, face recognition attendance, an AI
+          storytelling engine and a learning platform.
         </p>
       </Item>
 

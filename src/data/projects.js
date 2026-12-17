@@ -1,153 +1,259 @@
-export const pulse = {
-  name: "Pulse",
-  year: "2026",
-  tagline: "Blogs, news, social and live multiplayer games on one platform.",
-  summary:
-    "Most communities are split across a blog, a news site, a social app and a game. Pulse puts them behind one account and one feed. Writers, reporters, creators and gamers each get publishing tools built for their role, and everyone can read, comment and play across the whole platform.",
-  link: "https://pulse-4mcr.onrender.com/",
-  stats: [
-    { value: "4", label: "Publishing roles" },
-    { value: "8", label: "News categories" },
-    { value: "1v1", label: "Real-time matches" },
-    { value: "PWA", label: "Installable app" },
-  ],
-  screens: [
-    {
-      src: "/images/pulse/home.webp",
-      path: "/",
-      label: "Feed",
-      caption: "Home feed with content filters, a live game card and weekly trending posts.",
-      alt: "Pulse home feed showing the Read, Share, Play hero, feed filters and trending list",
-    },
-    {
-      src: "/images/pulse/roles.webp",
-      path: "/register",
-      label: "Roles",
-      caption: "Sign-up starts with a role, which decides what each person can publish.",
-      alt: "Pulse sign-up step offering Blogger, News Reporter, Content Creator and Gamer roles",
-    },
-    {
-      src: "/images/pulse/game.webp",
-      path: "/games",
-      label: "Game",
-      caption: "Memory Match Duel: flip two cards per turn with a 15 second clock.",
-      alt: "Pulse Memory Match Duel page in dark mode with the rules and card preview",
-    },
-    {
-      src: "/images/pulse/post.webp",
-      path: "/post",
-      label: "Article",
-      caption: "Long-form reading view for Markdown posts with cover images.",
-      alt: "Pulse blog article page in dark mode with a mountain lake cover image",
-    },
-    {
-      src: "/images/pulse/explore.webp",
-      path: "/explore",
-      label: "Explore",
-      caption: "Search, popular topics and news browsing by category.",
-      alt: "Pulse explore page in dark mode with search, topic tags and news categories",
-    },
-    {
-      src: "/images/pulse/profile.webp",
-      path: "/u/demo_blogger",
-      label: "Profile",
-      caption: "Public profiles with follows, liked posts and game stats.",
-      alt: "Pulse user profile with cover photo, follow button and post tabs",
-    },
-  ],
-  mobile: {
-    src: "/images/pulse/mobile.webp",
-    alt: "Pulse home feed on a phone with the install prompt and bottom navigation",
-  },
-  features: [
-    {
-      title: "Role-based publishing",
-      text: "Bloggers, news reporters, content creators and gamers each get their own tools, chosen at sign-up.",
-    },
-    {
-      title: "Rich content",
-      text: "Markdown blogs with covers and tags, news with categories and sources, and social posts with up to 4 photos.",
-    },
-    {
-      title: "Memory Match Duel",
-      text: "A live 1v1 game: challenge a friend, get matched or beat the bot. Turns are timed, and three missed turns forfeit.",
-    },
-    {
-      title: "Ranked leaderboard",
-      text: "Gamer accounts earn an Elo rating from ranked quick matches and climb a global leaderboard.",
-    },
-    {
-      title: "Discovery",
-      text: "A filtered feed, weekly trending posts, popular topics, search and news across 8 categories.",
-    },
-    {
-      title: "Live notifications",
-      text: "Pushed over WebSockets, so alerts arrive without a page refresh.",
-    },
-    {
-      title: "Complete accounts",
-      text: "Registration, login, password reset, follows, likes, comments and public profiles.",
-    },
-    {
-      title: "Installable PWA",
-      text: "Adds to the home screen with app shortcuts, mobile navigation and light and dark themes.",
-    },
-  ],
-  stack: [
-    "React",
-    "Vite",
-    "Tailwind CSS",
-    "Node.js",
-    "Express",
-    "MongoDB",
-    "Socket.IO",
-    "Axios",
-    "Cloudinary",
-    "PWA",
-    "Render",
-  ],
-  engineering: [
-    "Socket.IO handles real-time events alongside a REST API.",
-    "Helmet sets a strict Content Security Policy and hardened security headers.",
-    "Vendor code ships in separate chunks, and a service worker makes the app installable.",
-  ],
-};
-
+// Each project needs a folder in public/images/<slug>/ with one WebP per screen (1536 x 738).
 export const projects = [
   {
-    name: "Finance Tracker",
-    year: "Apr 2025",
-    image: "/images/projects/finance.webp",
-    description:
-      "A personal finance dashboard for transactions, budgets and categories, with analytics on income, expenses and monthly trends.",
-    tags: ["Full Stack", "Analytics", "Dashboards"],
-    link: null,
+    slug: "paisabachao",
+    name: "PaisaBachao",
+    category: "Personal and shared finance",
+    tagline: "Your money, your control, your savings.",
+    summary:
+      "A finance app for one person or a household of up to four. It combines a cash book with budgets, analytics, receipt scanning and savings goals, and shared budgets update live for everyone in them.",
+    link: "https://paisabachao.onrender.com/",
+    source: "https://github.com/AbdullahGujjarr/Paisa_Bachao",
+    screens: [
+      {
+        file: "dashboard",
+        path: "/dashboard",
+        label: "Dashboard",
+        caption: "Balance, safe daily spend and month-end forecast at a glance. Shown with sample data.",
+        alt: "PaisaBachao dashboard with available balance, monthly income and spending, and forecast cards",
+      },
+      {
+        file: "analytics",
+        path: "/analytics",
+        label: "Analytics",
+        caption: "Income and spending charts for any period. Shown with sample data.",
+        alt: "PaisaBachao analytics page with income and expense charts",
+      },
+      {
+        file: "budgets",
+        path: "/budgets",
+        label: "Budgets",
+        caption: "Budgets with a daily allowance and alerts at 50%, 75% and 90%. Shown with sample data.",
+        alt: "PaisaBachao budgets page with progress bars for each budget",
+      },
+      {
+        file: "cashbook",
+        path: "/cashbook",
+        label: "Cash Book",
+        caption: "Every transaction with categories, wallets, search and filters. Shown with sample data.",
+        alt: "PaisaBachao cash book listing income and expense transactions",
+      },
+      {
+        file: "goals",
+        path: "/goals",
+        label: "Savings goals",
+        caption: "Set a target and a deadline, then watch it fill. Shown with sample data.",
+        alt: "PaisaBachao savings goals with progress towards each target",
+      },
+      {
+        file: "assistant",
+        path: "/assistant",
+        label: "Assistant",
+        caption: "Ask questions about spending and get answers from your own numbers. Shown with sample data.",
+        alt: "PaisaBachao assistant answering where most of the money goes",
+      },
+    ],
+    features: [
+      {
+        title: "Receipt scanning",
+        text: "Photos and PDFs become an editable table. Nothing is saved until you confirm it.",
+      },
+      {
+        title: "Shared budgets",
+        text: "Up to four people, with live updates, an activity log and who-owes-whom settlement.",
+      },
+      {
+        title: "Forecasts",
+        text: "Month-end prediction, a safe daily limit and alerts for unusual spending.",
+      },
+      {
+        title: "Reports",
+        text: "PDF, Excel and CSV exports, plus monthly statements with a running balance.",
+      },
+    ],
+    stack: ["Next.js", "React", "MongoDB", "Socket.IO", "Auth.js", "Gemini", "Tailwind CSS", "PWA"],
   },
   {
-    name: "Social Media App",
-    year: "Jan 2025",
-    image: "/images/projects/social.webp",
-    description:
-      "A Twitter-style social app with sign-in, a posts feed, likes, comments and a news sidebar.",
-    tags: ["Next.js", "React", "Firebase"],
-    link: "https://x-next-three.vercel.app/",
+    slug: "faceattend",
+    name: "FaceAttend",
+    category: "Face recognition attendance",
+    tagline: "Attendance that takes itself, one glance at a time.",
+    summary:
+      "Point a camera at the class and every recognised student is marked present. It handles several faces in one frame and tells look-alikes apart. When it isn't sure, it says so instead of guessing.",
+    link: "https://faceattend-p61b.onrender.com/",
+    source: "https://github.com/AbdullahGujjarr/Student-Face-Recognition-Attendence-System",
+    screens: [
+      {
+        file: "home",
+        path: "/",
+        label: "Home",
+        caption: "The public landing page, with an illustration of two students being recognised.",
+        alt: "FaceAttend landing page with the headline Attendance that takes itself, one glance at a time",
+      },
+      {
+        file: "dashboard",
+        path: "/dashboard",
+        label: "Dashboard",
+        caption: "Who is present and absent today. Shown with sample students.",
+        alt: "FaceAttend dashboard with student, present, absent and registered face counts",
+      },
+      {
+        file: "students",
+        path: "/students",
+        label: "Students",
+        caption: "Manage students and register their faces. Shown with sample students.",
+        alt: "FaceAttend student list with roll numbers, departments and face registration status",
+      },
+      {
+        file: "records",
+        path: "/attendance",
+        label: "Records",
+        caption: "Attendance for any date, manual marking and CSV export. Shown with sample students.",
+        alt: "FaceAttend attendance records with date filter, search and export button",
+      },
+    ],
+    features: [
+      {
+        title: "Whole groups at once",
+        text: "Each face in the frame gets its own name, roll number and department.",
+      },
+      {
+        title: "Look-alike safe",
+        text: "A name appears only when the match is strong and clearly better than the next closest.",
+      },
+      {
+        title: "Web and desktop",
+        text: "Runs in any browser with a camera, or as a Windows app sharing the same online data.",
+      },
+      {
+        title: "Private by design",
+        text: "Admin sign-in and row-level security protect student records and face photos.",
+      },
+    ],
+    stack: ["Python", "Flask", "OpenCV", "YuNet", "SFace", "Supabase", "PostgreSQL", "Tkinter"],
   },
   {
-    name: "Sleep Tracker",
-    year: "May 2024",
-    image: "/images/projects/sleep.webp",
-    description:
-      "A health app that helps people monitor their sleep patterns and build better rest habits.",
-    tags: ["Next.js", "React", "Clerk"],
-    link: "https://sleep-tracker-opal.vercel.app/",
+    slug: "brainbrand",
+    name: "Brain Brand",
+    category: "AI storytelling",
+    tagline: "You write a few lines. A whole cast answers.",
+    summary:
+      "An interactive story engine where you direct a full cast of AI characters. Each one has their own motives, power, reputation and relationships, and every scene changes them.",
+    link: "https://brain-brand.onrender.com/",
+    source: "https://github.com/AbdullahGujjarr/brain-brand",
+    screens: [
+      {
+        file: "story",
+        path: "/story",
+        label: "Story",
+        caption: "Scenes mix narration and dialogue, with a live power ranking of the cast.",
+        alt: "Brain Brand story page with character dialogue and a power ranking sidebar",
+      },
+      {
+        file: "character",
+        path: "/story",
+        label: "Character file",
+        caption: "Tap any character to see their power, reputation, motives and voice.",
+        alt: "Brain Brand character file showing power, reputation and personality",
+      },
+      {
+        file: "new",
+        path: "/new",
+        label: "New story",
+        caption: "Start from a few lines, pick a genre and choose how much the AI can add.",
+        alt: "Brain Brand new story form with a prompt box, genres and AI freedom options",
+      },
+      {
+        file: "signin",
+        path: "/",
+        label: "Sign in",
+        caption: "Sign in with Google or with email and password.",
+        alt: "Brain Brand sign-in page",
+      },
+    ],
+    features: [
+      {
+        title: "Direct or play",
+        text: "Guide the scene while the AI plays everyone, or speak as one character yourself.",
+      },
+      {
+        title: "A cast that remembers",
+        text: "Bonds, rivalries and injuries carry forward, with memory for long stories.",
+      },
+      {
+        title: "Automatic chapters",
+        text: "Long chapters close at a turning point and end with a recap.",
+      },
+      {
+        title: "Rewrite anything",
+        text: "Edit a line or retry a scene, and changes to the characters are undone with it.",
+      },
+    ],
+    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Gemini API", "Google OAuth", "PWA"],
   },
   {
-    name: "Pro-Estate",
-    year: "Mar 2024",
-    image: "/images/projects/estate.webp",
-    description:
-      "A MERN real estate marketplace with property search, listings for sale and rent, and user accounts.",
-    tags: ["MongoDB", "Express", "React", "Node.js"],
-    link: "https://pro-estate.onrender.com/",
+    slug: "builderpath",
+    name: "BuilderPath",
+    category: "Learning platform",
+    tagline: "Learn to build real apps in your own VS Code.",
+    summary:
+      "A project-based course platform that takes developers from an empty folder to a running full stack app. Every chapter gives the exact commands and code, then explains why it was done that way.",
+    link: "https://learn-mern-seven.vercel.app/",
+    source: "https://github.com/AbdullahGujjarr/learn-mern",
+    screens: [
+      {
+        file: "home",
+        path: "/",
+        label: "Home",
+        caption: "The landing page introduces the file-by-file approach.",
+        alt: "BuilderPath landing page with the headline Learn to build real apps in your own VS Code",
+      },
+      {
+        file: "courses",
+        path: "/courses",
+        label: "Courses",
+        caption: "Complete projects with level, length, stack and progress.",
+        alt: "BuilderPath course catalog with progress bars",
+      },
+      {
+        file: "chapter",
+        path: "/learn/mern-chat/client-base",
+        label: "Chapter",
+        caption: "Each chapter lists every command and file, with a plain-English explanation.",
+        alt: "BuilderPath chapter page with terminal command and code blocks",
+      },
+      {
+        file: "dashboard",
+        path: "/dashboard",
+        label: "Dashboard",
+        caption: "Progress is saved per learner, with one click to continue.",
+        alt: "BuilderPath learner dashboard with completed chapters and course progress",
+      },
+    ],
+    features: [
+      {
+        title: "Three full courses",
+        text: "MERN authentication, real-time chat and an AI chatbot, across 35 chapters.",
+      },
+      {
+        title: "Progress tracking",
+        text: "Chapters unlock in order, and learners pick up exactly where they left off.",
+      },
+      {
+        title: "Built for AI assistants",
+        text: "An OAuth-protected MCP server lets assistants read chapters and mark progress.",
+      },
+      {
+        title: "Fast and secure",
+        text: "Server-side rendering, with row-level security on every learner's data.",
+      },
+    ],
+    stack: ["React 19", "TypeScript", "TanStack Start", "Supabase", "PostgreSQL", "Tailwind CSS", "Zod", "MCP"],
   },
-];
+].map((project) => ({
+  ...project,
+  screens: project.screens.map((screen) => ({
+    ...screen,
+    src: `/images/${project.slug}/${screen.file}.webp`,
+  })),
+}));

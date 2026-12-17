@@ -22,7 +22,7 @@ src/
 │   ├── heroSection/
 │   ├── journeySection/     # Education, award and certifications
 │   ├── navbar/
-│   ├── projectsSection/    # FeaturedProject (Pulse) and project cards
+│   ├── projectsSection/    # ProjectShowcase, one per project
 │   ├── skillsSection/
 │   ├── subHeroSection/     # Tech marquee
 │   ├── three/              # Canvas 2D particle background
@@ -35,7 +35,7 @@ src/
 ├── App.jsx
 └── main.jsx
 public/
-├── images/                 # WebP images, including pulse/ and projects/
+├── images/                 # WebP images, one folder per project
 ├── cv.pdf
 └── og-image.jpg            # Social share preview
 ```

@@ -15,4 +15,4 @@ The dev server runs on port 5000. Use `npm run build` for a production build.
 
 ## Add a project
 
-Edit `src/data/projects.js` and put the screenshot in `public/images/projects/`.
+Edit `src/data/projects.js` and put its screenshots in `public/images/<slug>/` as 1536 x 738 WebP files.
